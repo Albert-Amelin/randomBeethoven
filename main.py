@@ -23,7 +23,7 @@ def rand_Beethoven_v1(Beethoven: np.uint8, canvas: np.uint8, height, width, max_
         functions.try_place_box(Beethoven, canvas, rand_center, rand_radius, rand_color)
         if 100*i // max_iter > percentage:
             percentage += 1
-            print(percentage)
+            print("Fortschritt: " + str(percentage) + "%")
     img = Image.fromarray(canvas)
     img.save(filename)
 
@@ -35,7 +35,7 @@ def rand_Beethoven_v2(Beethoven: np.uint8, canvas: np.uint8, height, width, max_
         functions.try_replace_pixel(Beethoven, canvas, rand_center, rand_color)
         if 100*i // max_iter > percentage:
             percentage += 1
-            print(percentage)
+            print("Fortschritt: " + str(percentage) + "%")
     img = Image.fromarray(canvas)
     img.save(filename)
 
@@ -61,7 +61,7 @@ def rand_Beethoven_v4(Beethoven: np.uint8, canvas: np.uint8, height, width, max_
         functions.try_replace_box(Beethoven, canvas, rand_center, rand_radius, rand_color)
         if 100*i // max_iter > percentage:
             percentage += 1
-            print(percentage)
+            print("Fortschritt: " + str(percentage) + "%")
     img = Image.fromarray(canvas)
     img.save(filename)
 
@@ -72,6 +72,44 @@ def rand_Beethoven_v4(Beethoven: np.uint8, canvas: np.uint8, height, width, max_
 # rand_Beethoven_v2(Beethoven, canvas, height, width, 50000000, "random_Beethoven_v2_1.png")
 # rand_Beethoven_v3(Beethoven, canvas, height, width, 5, "random_Beethoven_v3_1.png")
 # rand_Beethoven_v4(Beethoven, canvas, height, width, 1000000, 1, 3, "random_Beethoven_v4_0.png")
-rand_Beethoven_v4(Beethoven, canvas, height, width, 100000, 1, 3, "random_Beethoven_v4_1.png")
+# rand_Beethoven_v4(Beethoven, canvas, height, width, 100000, 1, 3, "random_Beethoven_v4_1.png")
+
+def main():
+    seed_ok = False
+    gentype_ok = False
+
+    while not seed_ok:
+        try:
+            seed = int(input("Welchen Seed soll dein Beethoven haben? (Bitte nur ganze Zahlen eingeben)\n"))
+            seed_ok = True
+            r.seed(seed)
+            np.random.seed(seed)
+        except ValueError:
+            print("Bitte gib wirklich nur ganze Zahlen ein. Z.B. '0', '42', '-144', ...\n")
+
+    while not gentype_ok:
+        try:
+            gentype = int(input("Nach welchem Verfahren soll der Beethoven generiert werden?\n\n1. Übermalen durch zufällig platzierte Quadrate.\n2. Übermalen durch zufällig platzierte Pixel.\n3. Überlappen durch zufällig platzierte Quadrate.\n\n(Bitte nur '1', '2' oder '3' eingeben)\n"))
+            if gentype > 0 and gentype <= 3:
+                gentype_ok = True
+            else: 
+                print("Bitte gib wirklich nur '1', '2' oder '3' ein.\n")
+        except ValueError:
+            print("Bitte gib wirklich nur '1', '2' oder '3' ein.\n")
+
+    filename = "random_Beethoven_" + str(gentype) + "_" + str(seed) + ".png"
+    print("Der Beethoven wird generiert. Bitte habe etwas Gedult...")
+    if gentype == 1:
+        rand_Beethoven_v4(Beethoven, canvas, height, width, 1000000, 1, 3, filename)
+        print("Du findest den zufällig generierten Beethoven in diesem Verzeichnis unter dem Dateinamen '" + filename + "'.\n")
+    elif gentype == 2:
+        rand_Beethoven_v2(Beethoven, canvas, height, width, 10000000, filename)
+        print("Du findest den zufällig generierten Beethoven in diesem Verzeichnis unter dem Dateinamen '" + filename + "'.\n")
+    elif gentype == 3:
+        rand_Beethoven_v1(Beethoven, canvas, height, width, 1000000, 1, 3, filename)
+        print("Du findest den zufällig generierten Beethoven in diesem Verzeichnis unter dem Dateinamen '" + filename + "'.\n")
+    else:
+        print("Hmm... Irgendwas ist schief gelaufen :/")
 
 
+main()

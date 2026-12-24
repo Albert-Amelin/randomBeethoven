@@ -77,6 +77,8 @@ def rand_Beethoven_v4(Beethoven: np.uint8, canvas: np.uint8, height, width, max_
 def main():
     seed_ok = False
     gentype_ok = False
+    seed = None
+    gentype = None
 
     while not seed_ok:
         try:
@@ -100,13 +102,13 @@ def main():
     filename = "random_Beethoven_" + str(gentype) + "_" + str(seed) + ".png"
     print("Der Beethoven wird generiert. Bitte habe etwas Gedult...")
     if gentype == 1:
-        rand_Beethoven_v4(Beethoven, canvas, height, width, 1000000, 1, 3, filename)
+        rand_Beethoven_v4(Beethoven, canvas, height, width, 1000000, 1, 3, filename) # type: ignore
         print("Du findest den zufällig generierten Beethoven in diesem Verzeichnis unter dem Dateinamen '" + filename + "'.\n")
     elif gentype == 2:
-        rand_Beethoven_v2(Beethoven, canvas, height, width, 10000000, filename)
+        rand_Beethoven_v2(Beethoven, canvas, height, width, 10000000, filename) # type: ignore
         print("Du findest den zufällig generierten Beethoven in diesem Verzeichnis unter dem Dateinamen '" + filename + "'.\n")
     elif gentype == 3:
-        rand_Beethoven_v1(Beethoven, canvas, height, width, 1000000, 1, 3, filename)
+        rand_Beethoven_v1(Beethoven, canvas, height, width, 1000000, 1, 3, filename) # type: ignore
         print("Du findest den zufällig generierten Beethoven in diesem Verzeichnis unter dem Dateinamen '" + filename + "'.\n")
     else:
         print("Hmm... Irgendwas ist schief gelaufen :/")
